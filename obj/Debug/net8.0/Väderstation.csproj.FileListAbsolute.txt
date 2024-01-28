@@ -1,0 +1,14 @@
+C:\Users\Love\CsharpKurs\Väderstation\Väderstation\bin\Debug\net8.0\Väderstation.exe
+C:\Users\Love\CsharpKurs\Väderstation\Väderstation\bin\Debug\net8.0\Väderstation.deps.json
+C:\Users\Love\CsharpKurs\Väderstation\Väderstation\bin\Debug\net8.0\Väderstation.runtimeconfig.json
+C:\Users\Love\CsharpKurs\Väderstation\Väderstation\bin\Debug\net8.0\Väderstation.dll
+C:\Users\Love\CsharpKurs\Väderstation\Väderstation\bin\Debug\net8.0\Väderstation.pdb
+C:\Users\Love\CsharpKurs\Väderstation\Väderstation\obj\Debug\net8.0\Väderstation.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\Love\CsharpKurs\Väderstation\Väderstation\obj\Debug\net8.0\Väderstation.AssemblyInfoInputs.cache
+C:\Users\Love\CsharpKurs\Väderstation\Väderstation\obj\Debug\net8.0\Väderstation.AssemblyInfo.cs
+C:\Users\Love\CsharpKurs\Väderstation\Väderstation\obj\Debug\net8.0\Väderstation.csproj.CoreCompileInputs.cache
+C:\Users\Love\CsharpKurs\Väderstation\Väderstation\obj\Debug\net8.0\Väderstation.dll
+C:\Users\Love\CsharpKurs\Väderstation\Väderstation\obj\Debug\net8.0\refint\Väderstation.dll
+C:\Users\Love\CsharpKurs\Väderstation\Väderstation\obj\Debug\net8.0\Väderstation.pdb
+C:\Users\Love\CsharpKurs\Väderstation\Väderstation\obj\Debug\net8.0\Väderstation.genruntimeconfig.cache
+C:\Users\Love\CsharpKurs\Väderstation\Väderstation\obj\Debug\net8.0\ref\Väderstation.dll
