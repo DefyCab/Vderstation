@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Globalization;
 using System.Runtime.CompilerServices;
 using System.Security.Cryptography.X509Certificates;
 using System.Xml;
@@ -55,23 +56,77 @@ namespace Väderstation
 
             bubblesort(städer, n);
 
+           
+ 
             static void bubblesort(Stad[] städer, int n)
             {
 
-                for (int i = 0; i <= n - 1; i++)
-                {
-                    for (int j = 0; j < n - i - 1; j++)
-                    {
-                        if (städer[j].temp < städer[j + 1].temp)
-                        {
-                            städer[i].temp = städer[i - 1].temp;
-                        }
-                        
-                    }
+ 
+            // Första rundan:
+            // i = 0 <= (4 - 2) 
 
-                    Console.WriteLine(städer[i].ToString());
+            // j = 0 <= 4 - 2 - 0 = 2
+
+            // if (2 + 1) < (2)
+
+            // Andra rundan:
+            // i = 1 <= (4 - 2) 
+
+            //j = 1 <= (4 - 2 - 1) = 1
+
+            // Tredje rundan 
+            // i = 2 <= (4 - 2)
+
+            // j = 2 <= (4 - 2 - 2) = 2
+
+            // Fjärde rundan
+            // i = 3 <= 4 - 2
+
+            // j = 3 <= (4-2-3)
+
+
+            for (int i = 0; i <= n - 2; i++)
+            {
+                for (int j = 0; j <= n - 2 - i; j++)
+                {
+                    if (städer[j + 1].temp < städer[j].temp)
+                    {
+                        int temporärTemp = städer[j + 1].temp;
+                        string temporärtNamn = städer[j + 1].namn;
+                        städer[j + 1].temp = städer[j].temp;
+                        städer[j + 1].namn = städer[j].namn;
+                        städer[j].temp = temporärTemp;
+                        städer[j].namn = temporärtNamn;
+
+                    }
                 }
             }
+ 
+            Console.WriteLine("Lista där staden med den lägsta tempraturen står först: ");
+
+            for (int i = 0; i < n; i++)
+            {
+                Console.WriteLine(städer[i].ToString());
+            }
+            }
+
+            // static void bubblesort(Stad[] städer, int n)
+            // {
+
+            //     for (int i = 0; i <= n - 1; i++)
+            //     {
+            //         for (int j = 0; j < n - i - 1; j++)
+            //         {
+            //             if (städer[j].temp < städer[j + 1].temp)
+            //             {
+            //                 städer[i].temp = städer[i - 1].temp;
+            //             }
+                        
+            //         }
+
+            //         Console.WriteLine(städer[i].ToString());
+            //     }
+            // }
 
             
             // static void bubblesort(Stad[] städer, int n)
@@ -139,7 +194,7 @@ namespace Väderstation
 
             static string LäsStad(string räkneord)
             {
-                string? namn;
+                string namn;
 
                 Console.WriteLine("Skriv in namnet på " + räkneord + " staden:");
                 namn = Console.ReadLine();

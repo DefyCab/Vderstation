@@ -4,7 +4,7 @@ namespace Väderstation
 {
     public class Stad
     {
-        public string? namn;
+        public string namn;
         public int temp; 
         public string ToString() 
         {
