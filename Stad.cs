@@ -2,18 +2,13 @@ using System;
 
 namespace Väderstation
 {
-    class Stad
+    public class Stad
     {
-        private string? namn;
-        private int temp; 
-        public void hämtaStadOchTempratur(string stad, int tempratur) 
-        {
-            namn = stad;
-            temp = tempratur;
-        }
+        public string? namn;
+        public int temp; 
         public string ToString() 
         {
-            return "Stad: " + namn + "\nTempratur:  " + temp;
+            return "Stad: " + namn + " Tempratur: " + temp;
         }
     }
 }
