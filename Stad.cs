@@ -8,7 +8,7 @@ namespace Väderstation
         public int temp; 
         public string ToString() 
         {
-            return "Stad: " + namn + " tempratur: " + temp;
+            return "Stad: " + namn + " Tempratur: " + temp;
         }
     }
 }

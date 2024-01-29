@@ -31,135 +31,68 @@ namespace Väderstation
                 städer[i].temp = LäsTempratur(städer[i].namn);
             }
 
-            Console.WriteLine("Skriv in den tempratur du vill leta efter: ");
+            Console.WriteLine("\nSkriv in den tempratur du vill leta efter: ");
             int söktemp = Convert.ToInt32(Console.ReadLine());
             int n = städer.Length;
 
-            int result;
+            int resultat;
 
-
-            // for(int i = 0; i < n; i++)
-            // {
-            result = linsok(städer, n, söktemp);
-
+            resultat = linsok(städer, n, söktemp);
 
             // Om resultatet inte är likamed -1 så akiveras den första satsen.
 
-            if (result != -1)
+            if (resultat != -1)
             {
-                Console.WriteLine("\nDen tempratur du sökt återfanns i fältet \"Städer\" vid index " + result);
+                Console.WriteLine("\nDen tempratur du sökt återfanns i fältet \"Städer\" vid index " + resultat);
             }
             else
             {
-                Console.WriteLine("\nDen tempratur du sökt i fältet \"Städer\" återfanns ej");
+                Console.WriteLine("\nDen tempratur du sökt i fältet \"Städer\" återfanns ej.");
             }
 
             bubblesort(städer, n);
 
-           
- 
+            Console.WriteLine("\nTack för att du använde sorteringsappen!");
+
+            // Jag har kommenterat ut mina Console.Writeline som hjälpte mig att få kläm på vad som hände varje runda. Det är
+            // komplicerat räkna ut i huvudet eller ens med papper och penna teoretiskt innan man konkret testar.
+            // Fuktionen går igenom arrayen städer och flyttar objekt med lägre tempratur till en tidigare position.
+            // Det borde gå att göra ett enklare sätt där man använder objektet utan att anropa dess attrubut men jag
+            // lyckades inte med någon bättre lösning. Det blev en del kodrepitition som aldrig är önskvärd.
+
             static void bubblesort(Stad[] städer, int n)
             {
 
- 
-            // Första rundan:
-            // i = 0 <= (4 - 2) 
-
-            // j = 0 <= 4 - 2 - 0 = 2
-
-            // if (2 + 1) < (2)
-
-            // Andra rundan:
-            // i = 1 <= (4 - 2) 
-
-            //j = 1 <= (4 - 2 - 1) = 1
-
-            // Tredje rundan 
-            // i = 2 <= (4 - 2)
-
-            // j = 2 <= (4 - 2 - 2) = 2
-
-            // Fjärde rundan
-            // i = 3 <= 4 - 2
-
-            // j = 3 <= (4-2-3)
-
-
-            for (int i = 0; i <= n - 2; i++)
-            {
-                for (int j = 0; j <= n - 2 - i; j++)
+                for (int i = 0; i < n - 1; i++)
                 {
-                    if (städer[j + 1].temp < städer[j].temp)
+                    // Console.WriteLine(i);
+                    for (int j = 0; j < n - 1 - i; j++)
                     {
-                        int temporärTemp = städer[j + 1].temp;
-                        string temporärtNamn = städer[j + 1].namn;
-                        städer[j + 1].temp = städer[j].temp;
-                        städer[j + 1].namn = städer[j].namn;
-                        städer[j].temp = temporärTemp;
-                        städer[j].namn = temporärtNamn;
+                        // Console.WriteLine(j);
+                        if (städer[j + 1].temp < städer[j].temp)
+                        {
+                            int temporärTemp = städer[j + 1].temp;
+                            string temporärtNamn = städer[j + 1].namn;
+                            städer[j + 1].temp = städer[j].temp;
+                            städer[j + 1].namn = städer[j].namn;
+                            städer[j].temp = temporärTemp;
+                            städer[j].namn = temporärtNamn;
 
+                        }
+                        // else
+                        // {
+                        //     Console.WriteLine("else" + j);
+                        //}
                     }
                 }
+
+                Console.WriteLine("\nLista där staden med den lägsta tempraturen står först: ");
+
+                for (int i = 0; i < n; i++)
+                {
+                    Console.WriteLine(städer[i].ToString());
+                }
             }
- 
-            Console.WriteLine("Lista där staden med den lägsta tempraturen står först: ");
-
-            for (int i = 0; i < n; i++)
-            {
-                Console.WriteLine(städer[i].ToString());
-            }
-            }
-
-            // static void bubblesort(Stad[] städer, int n)
-            // {
-
-            //     for (int i = 0; i <= n - 1; i++)
-            //     {
-            //         for (int j = 0; j < n - i - 1; j++)
-            //         {
-            //             if (städer[j].temp < städer[j + 1].temp)
-            //             {
-            //                 städer[i].temp = städer[i - 1].temp;
-            //             }
-                        
-            //         }
-
-            //         Console.WriteLine(städer[i].ToString());
-            //     }
-            // }
-
-            
-            // static void bubblesort(Stad[] städer, int n)
-            // {
-
-            //     for (int i = 0; i < n -1; i++)
-                
-            //     {
-            //         if (städer[i].temp > städer[i + 1].temp)
-            //             {
-            //                 int tillfällig = 0;
-            //                 städer[i].temp = tillfällig;
-            //                 städer[i + 1].temp = städer[i].temp;
-            //                 städer[i + 1].temp = tillfällig;
-            //             // } else {
-            //             //     break;
-            //             }
-                        
-                
-            //      Console.WriteLine(städer[i].ToString());
-            //     }
-            // }
-
-
-
-
-                // for (int j = 0; j < n; j++)
-                // {
-                //     Console.WriteLine(städer[j].ToString());
-                // }
-
-
-            
 
             static int linsok(Stad[] städer, int n, int söktemp)
             {
@@ -194,7 +127,7 @@ namespace Väderstation
 
             static string LäsStad(string räkneord)
             {
-                string namn;
+                string? namn;
 
                 Console.WriteLine("Skriv in namnet på " + räkneord + " staden:");
                 namn = Console.ReadLine();
@@ -207,7 +140,6 @@ namespace Väderstation
 
             static int LäsTempratur(string stad)
             {
-
                 int tempratur;
 
                 Console.WriteLine("Skriv in tempratur för " + stad + ":");
@@ -215,12 +147,6 @@ namespace Väderstation
 
                 return tempratur;
             }
-
-            // for (int i = 0; i < 4; i++)
-            // {
-            //     Console.WriteLine(städer[i].ToString());
-            // }
-
         }
     }
 }
