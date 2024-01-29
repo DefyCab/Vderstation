@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("Väderstation")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+ca115b52c27bd5123c18e3dbbb9626d501ee1d61")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+8b1dca82561ef4a4edc1608113a39cbad4d4cfd9")]
 [assembly: System.Reflection.AssemblyProductAttribute("Väderstation")]
 [assembly: System.Reflection.AssemblyTitleAttribute("Väderstation")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
