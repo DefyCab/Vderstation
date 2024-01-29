@@ -14,8 +14,15 @@ namespace Väderstation
             Stad s3 = new();
             Stad s4 = new();
 
+            Stad i1 = new();
+            Stad i2 = new();
+            Stad i3 = new();
+            Stad i4 = new();
+
+
             // Jag lägger Stadobjektet in en array som heter "städer".
             Stad[] städer = [s1, s2, s3, s4];
+            Stad[] inmatadeStäder = [i1, i2, i3, i4];
             string[] räkneord = ["första", "andra", "tredje", "fjärde"];
 
             // I den här loopen anropas funktionerna LäsStad och LäsTempratur. De låter anvädaren först skriva in namnet på staden
@@ -29,6 +36,8 @@ namespace Väderstation
                 städer[i].namn = LäsStad(räkneord[i]);
                 städer[i].temp = LäsTemperatur(städer[i].namn);
                 kontroll = städer[i].temp;
+                inmatadeStäder[i].namn = städer[i].namn;
+                inmatadeStäder[i].temp = städer[i].temp;
 
                 // If-satsen kontrollerar att användaren matar in ett värde som ligger mellan ramarna. Loopen kommer
                 // inte vidare innan dess då i inte räknas upp. Därför valde jag en while-loop.
@@ -69,75 +78,78 @@ namespace Väderstation
 
             HuvudMeny();
 
-              static void HuvudMeny()
+            void HuvudMeny()
             {
                 Console.WriteLine("\nVälkommen tillbaka till huvudmenyn:\n");
+
+                Console.WriteLine("Huvudmeny:");
+                Console.WriteLine("(1) Sök efter tempratur i dina inmatade städer.");
+                Console.WriteLine("(2) Visa lista över dina inmatade städer.");
+                Console.WriteLine("(3) Visa sorterad lista över inmatade städer med lägst tempratur.");
+                Console.WriteLine("(4) Visa den stad med högst tempratur.");
+                Console.WriteLine("(5) Visa den stad med lägst tempratur.");
+                Console.WriteLine("(6) Avsluta programmet");
+
+                string menyVal = Console.ReadLine();
+
+                switch (menyVal)
+                {
+                    case "1":
+                        {
+                            Console.WriteLine("\nSkriv in den tempratur du vill söka efter: ");
+                            söktemp = Convert.ToInt32(Console.ReadLine());
+                            int sökResultat = linsok(städer, n, söktemp);
+                            if (sökResultat != -1)
+                            {
+                                Console.WriteLine("\nDen tempratur du sökt återfanns i fältet \"Städer\" vid index " + sökResultat + ".");
+                            }
+                            else
+                            {
+                                Console.WriteLine("\nDen tempratur du sökt i fältet \"Städer\" återfanns ej.");
+                            }
+                            HuvudMeny();
+                            break;
+                        }
+
+                    case "2":
+                        {
+                            Console.WriteLine();
+                            for (int k = 0; k < n; k++)
+                            {
+                                Console.WriteLine(inmatadeStäder[k].ToString());
+                            }
+                            HuvudMeny();
+                            break;
+                        }
+                    case "3":
+                        {
+                            bubblesort(städer, n);
+                            HuvudMeny();
+                            break;
+                        }
+                    case "4":
+                        {
+                            lägstTempratur(städer);
+                            break;
+                        }
+                    case "5":
+                        {
+                            högstTempratur(städer);
+                            break;
+                        }
+                    case "6":
+                        {
+                            Console.WriteLine("\nTack för att du använde sorteringsappen!");
+                            System.Environment.Exit(0);
+                            break;
+                        }
+                    default:
+                        {
+                            System.Environment.Exit(0);
+                            break;
+                        }
+                }
             }
-
-            Console.WriteLine("Huvudmeny:");
-            Console.WriteLine("(1) Sök efter tempratur i dina inmatade städer.");
-            Console.WriteLine("(2) Visa lista över dina inmatade städer.");
-            Console.WriteLine("(3) Visa sorterad lista över inmatade städer med lägst tempratur.");
-            Console.WriteLine("(5) Avsluta programmet");
-
-            string menyVal = Console.ReadLine();
-
-            switch (menyVal)
-            {
-                case "1":
-                    {
-                        Console.WriteLine("\nSkriv in den tempratur du vill söka efter: ");
-                        söktemp = Convert.ToInt32(Console.ReadLine());
-                        int sökResultat = linsok(städer, n, söktemp);
-                        if (sökResultat != -1)
-                        {
-                            Console.WriteLine("\nDen tempratur du sökt återfanns i fältet \"Städer\" vid index " + sökResultat + ".");
-                        }
-                        else
-                        {
-                            Console.WriteLine("\nDen tempratur du sökt i fältet \"Städer\" återfanns ej.");
-                        }
-                        HuvudMeny();
-                        break;
-                    }
-
-                case "2":
-                    {
-                        for (int k = 0; k < n; k++)
-                        {
-                            Console.WriteLine("\n" + städer[k].ToString());
-                        }
-                        HuvudMeny();
-                        break;
-                    }
-                case "3":
-                    {
-                        bubblesort(städer, n);
-                        HuvudMeny();
-                        break;
-                    }
-                case "4":
-                    {
-
-                        break;
-                    }
-                case "5":
-                    {
-                        Console.WriteLine("\nTack för att du använde sorteringsappen!");
-                        System.Environment.Exit(0);
-                        break;
-                    }
-                default:
-                    {
-                        System.Environment.Exit(0);
-                        break;
-                    }
-
-
-
-            }
-
-
 
             Console.WriteLine("\nTack för att du använde sorteringsappen!");
 
@@ -234,7 +246,52 @@ namespace Väderstation
 
                 return temperatur;
             }
-          
+
+            void lägstTempratur(Stad[] städer)
+            
+            {
+                for(int i = 0; i < n; i++)
+                {
+                     for (int j = 0; j < n - 1 - i; j++)
+                    {
+                        if (städer[j + 1].temp < städer[j].temp)
+                        {
+                            int temporärTemp = städer[j + 1].temp;
+                            string temporärtNamn = städer[j + 1].namn;
+                            städer[j + 1].temp = städer[j].temp;
+                            städer[j + 1].namn = städer[j].namn;
+                            städer[j].temp = temporärTemp;
+                            städer[j].namn = temporärtNamn;
+                         }
+                    }
+                }
+                
+               Console.WriteLine("Staden med lägst tempratur är " + städer[0].namn + " med " + städer[0].temp + " grader."); 
+            }
+
+            void högstTempratur(Stad[] städer)
+            
+            {
+                for(int i = 0; i < n; i++)
+                {
+                     for (int j = 0; j < n - 1 - i; j++)
+                    {
+                        if (städer[j + 1].temp < städer[j].temp)
+                        {
+                            int temporärTemp = städer[j + 1].temp;
+                            string temporärtNamn = städer[j + 1].namn;
+                            städer[j + 1].temp = städer[j].temp;
+                            städer[j + 1].namn = städer[j].namn;
+                            städer[j].temp = temporärTemp;
+                            städer[j].namn = temporärtNamn;
+                         }
+                    }
+                }
+                
+               Console.WriteLine("Staden med högst tempratur är " + städer[3].namn + " med " + städer[3].temp + " grader."); 
+            }
+
+
         }
 
     }
