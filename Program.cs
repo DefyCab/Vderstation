@@ -1,4 +1,6 @@
 ﻿using System;
+using System.Runtime.CompilerServices;
+using System.Security.Cryptography.X509Certificates;
 
 namespace Väderstation
 {
@@ -28,8 +30,8 @@ namespace Väderstation
                 städer[i].temp = LäsTemperatur(städer[i].namn);
                 kontroll = städer[i].temp;
 
-            // If-satsen kontrollerar att användaren matar in ett värde som ligger mellan ramarna. Loopen kommer
-            // inte vidare innan dess då i inte räknas upp. Därför valde jag en while-loop.
+                // If-satsen kontrollerar att användaren matar in ett värde som ligger mellan ramarna. Loopen kommer
+                // inte vidare innan dess då i inte räknas upp. Därför valde jag en while-loop.
                 if (kontroll >= 60)
                 {
                     Console.WriteLine("\nAnge ett värde mellan -60 C och 60 C. Försök igen!");
@@ -46,7 +48,7 @@ namespace Väderstation
                 }
             }
 
-            Console.WriteLine("\nSkriv in den tempratur du vill leta efter: ");
+            Console.WriteLine("\nSkriv in den tempratur du vill söka efter: ");
             int söktemp = Convert.ToInt32(Console.ReadLine());
             int n = städer.Length;
 
@@ -58,14 +60,84 @@ namespace Väderstation
 
             if (resultat != -1)
             {
-                Console.WriteLine("\nDen tempratur du sökt återfanns i fältet \"Städer\" vid index " + resultat);
+                Console.WriteLine("\nDen tempratur du sökt återfanns i fältet \"Städer\" vid index " + resultat + ".");
             }
             else
             {
                 Console.WriteLine("\nDen tempratur du sökt i fältet \"Städer\" återfanns ej.");
             }
 
-            bubblesort(städer, n);
+            HuvudMeny();
+
+              static void HuvudMeny()
+            {
+                Console.WriteLine("\nVälkommen tillbaka till huvudmenyn:\n");
+            }
+
+            Console.WriteLine("Huvudmeny:");
+            Console.WriteLine("(1) Sök efter tempratur i dina inmatade städer.");
+            Console.WriteLine("(2) Visa lista över dina inmatade städer.");
+            Console.WriteLine("(3) Visa sorterad lista över inmatade städer med lägst tempratur.");
+            Console.WriteLine("(5) Avsluta programmet");
+
+            string menyVal = Console.ReadLine();
+
+            switch (menyVal)
+            {
+                case "1":
+                    {
+                        Console.WriteLine("\nSkriv in den tempratur du vill söka efter: ");
+                        söktemp = Convert.ToInt32(Console.ReadLine());
+                        int sökResultat = linsok(städer, n, söktemp);
+                        if (sökResultat != -1)
+                        {
+                            Console.WriteLine("\nDen tempratur du sökt återfanns i fältet \"Städer\" vid index " + sökResultat + ".");
+                        }
+                        else
+                        {
+                            Console.WriteLine("\nDen tempratur du sökt i fältet \"Städer\" återfanns ej.");
+                        }
+                        HuvudMeny();
+                        break;
+                    }
+
+                case "2":
+                    {
+                        for (int k = 0; k < n; k++)
+                        {
+                            Console.WriteLine("\n" + städer[k].ToString());
+                        }
+                        HuvudMeny();
+                        break;
+                    }
+                case "3":
+                    {
+                        bubblesort(städer, n);
+                        HuvudMeny();
+                        break;
+                    }
+                case "4":
+                    {
+
+                        break;
+                    }
+                case "5":
+                    {
+                        Console.WriteLine("\nTack för att du använde sorteringsappen!");
+                        System.Environment.Exit(0);
+                        break;
+                    }
+                default:
+                    {
+                        System.Environment.Exit(0);
+                        break;
+                    }
+
+
+
+            }
+
+
 
             Console.WriteLine("\nTack för att du använde sorteringsappen!");
 
@@ -101,7 +173,7 @@ namespace Väderstation
                     }
                 }
 
-                Console.WriteLine("\nLista där staden med den lägsta tempraturen står först: ");
+                Console.WriteLine("\nLista där staden med den lägsta tempraturen står först\n: ");
 
                 for (int i = 0; i < n; i++)
                 {
@@ -162,6 +234,8 @@ namespace Väderstation
 
                 return temperatur;
             }
+          
         }
+
     }
 }
