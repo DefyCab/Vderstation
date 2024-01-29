@@ -1,9 +1,4 @@
 ﻿using System;
-using System.Globalization;
-using System.Runtime.CompilerServices;
-using System.Security.Cryptography.X509Certificates;
-using System.Xml;
-using System.Xml.XPath;
 
 namespace Väderstation
 {
@@ -23,12 +18,32 @@ namespace Väderstation
 
             // I den här loopen anropas funktionerna LäsStad och LäsTempratur. De låter anvädaren först skriva in namnet på staden
             // och sen stadens tempratur. För att göra det användarvänligt skapade jag en räkneordsarray som anger vilken stad i ordningen
-            // det är. Jag skicar sen med stadens namn till LäsTempratur metoden så att frågan anger staden när tempratur efterfrågas.
+            // det är. Jag skickar sen med stadens namn till LäsTempratur metoden så att frågan anger staden när tempratur efterfrågas.
 
-            for (int i = 0; i < 4; i++)
+            int i = 0;
+            while (i < 4)
             {
+                int kontroll;
                 städer[i].namn = LäsStad(räkneord[i]);
-                städer[i].temp = LäsTempratur(städer[i].namn);
+                städer[i].temp = LäsTemperatur(städer[i].namn);
+                kontroll = städer[i].temp;
+
+            // If-satsen kontrollerar att användaren matar in ett värde som ligger mellan ramarna. Loopen kommer
+            // inte vidare innan dess då i inte räknas upp. Därför valde jag en while-loop.
+                if (kontroll >= 60)
+                {
+                    Console.WriteLine("\nAnge ett värde mellan -60 C och 60 C. Försök igen!");
+                    Console.WriteLine("Du måste ange namnet på staden igen samt korrekt temperatur.\n");
+                }
+                else if (kontroll <= -60)
+                {
+                    Console.WriteLine("\nAnge ett värde mellan -60 C och 60 C. Försök igen!");
+                    Console.WriteLine("Du måste ange namnet på staden igen samt korrekt temperatur.\n");
+                }
+                else
+                {
+                    i++;
+                }
             }
 
             Console.WriteLine("\nSkriv in den tempratur du vill leta efter: ");
@@ -138,14 +153,14 @@ namespace Väderstation
             // Metoden tar in ett argument "stad" för att kunna skriva ut vilken stad tempraturangivelsen gäller. Metoden returnerar tempratur som lagras
             // i "städer" arrayen under motsvarande Stadsobjekt.
 
-            static int LäsTempratur(string stad)
+            static int LäsTemperatur(string stad)
             {
-                int tempratur;
+                int temperatur;
 
                 Console.WriteLine("Skriv in tempratur för " + stad + ":");
-                tempratur = Convert.ToInt32(Console.ReadLine());
+                temperatur = Convert.ToInt32(Console.ReadLine());
 
-                return tempratur;
+                return temperatur;
             }
         }
     }
