@@ -1,6 +1,8 @@
 ﻿using System;
+using System.ComponentModel;
 using System.Runtime.CompilerServices;
 using System.Security.Cryptography.X509Certificates;
+using System.Xml;
 
 namespace Väderstation
 {
@@ -20,10 +22,17 @@ namespace Väderstation
             Stad i3 = new();
             Stad i4 = new();
 
+            // Internationella städer
+
+            // Stad LosAngelos = new();
+            // Stad NewYork = new();
+
 
             // Jag lägger Stadobjektet in en array som heter "städer".
             Stad[] städer = [s1, s2, s3, s4];
             Stad[] inmatadeStäder = [i1, i2, i3, i4];
+            // Stad[] internationellaVärden = new(2); 
+
             string[] räkneord = ["första", "andra", "tredje", "fjärde"];
 
             // I den här loopen anropas funktionerna LäsStad och LäsTempratur. De låter anvädaren först skriva in namnet på staden
@@ -64,7 +73,7 @@ namespace Väderstation
 
             int resultat;
 
-            resultat = linsok(städer, n, söktemp);
+            resultat = LinjärSökning(städer, n, söktemp);
 
             // Om resultatet inte är likamed -1 så akiveras den första satsen.
 
@@ -87,9 +96,9 @@ namespace Väderstation
                 Console.WriteLine("(1) Sök efter tempratur i dina inmatade städer.");
                 Console.WriteLine("(2) Visa lista över dina inmatade städer.");
                 Console.WriteLine("(3) Visa sorterad lista över inmatade städer med lägst tempratur.");
-                Console.WriteLine("(4) Visa den stad med högst tempratur.");
-                Console.WriteLine("(5) Visa den stad med lägst tempratur.");
-                Console.WriteLine("(6) GÖr en binär sökning efter en specifik tempratur.");
+                Console.WriteLine("(4) Visa den stad med lägst tempratur.");
+                Console.WriteLine("(5) Visa den stad med högst tempratur.");
+                Console.WriteLine("(6) Gör en binär sökning efter en specifik tempratur.");
                 Console.WriteLine("(7) Avsluta programmet");
 
                 string menyVal = Console.ReadLine();
@@ -100,10 +109,10 @@ namespace Väderstation
                         {
                             Console.WriteLine("\nSkriv in den tempratur du vill söka efter: ");
                             söktemp = Convert.ToInt32(Console.ReadLine());
-                            int sökResultat = linsok(städer, n, söktemp);
+                            int sökResultat = LinjärSökning(städer, n, söktemp);
                             if (sökResultat != -1)
                             {
-                                Console.WriteLine("\nDen tempratur du sökt återfanns i fältet \"Städer\" vid index " + sökResultat + ".");
+                                Console.WriteLine("\nDen tempratur du sökt återfanns i osorterade fältet \"Städer\" vid index " + sökResultat + ".");
                             }
                             else
                             {
@@ -125,7 +134,7 @@ namespace Väderstation
                         }
                     case "3":
                         {
-                            bubblesort(städer, n);
+                            BubbleSort(städer, n);
                             HuvudMeny();
                             break;
                         }
@@ -144,14 +153,16 @@ namespace Väderstation
 
                     case "6":
                         {
-                            bubblesortutanutskrift(städer, n);
+                            BubbleSortutanutskrift(städer, n);
                             Console.WriteLine("\nSkriv in den tempratur du vill söka efter: ");
                             söktemp = Convert.ToInt32(Console.ReadLine());
-                            int sökResultat = BinärSökning(städer, n, söktemp);
+                            int hög = n - 1;
+                            int låg = 0;
+                            int sökResultat = BinärSökning(städer, söktemp, låg, hög);
                             if (sökResultat != -1)
                             {
-                                Console.WriteLine("\nDen tempratur du sökt återfanns i fältet \"Städer\" vid index " + sökResultat + ".");
-                                Console.WriteLine("Staden var \"" + städer[sökResultat].namn + "\" och temperaturen: " + städer[sökResultat].temp +" grader.");
+                                Console.WriteLine("\nDen tempratur du sökt återfanns i sorterade fältet \"Städer\" vid index " + sökResultat + ".");
+                                Console.WriteLine("Staden var \"" + städer[sökResultat].namn + "\" och temperaturen: " + städer[sökResultat].temp + " grader.");
                             }
                             else
                             {
@@ -161,13 +172,13 @@ namespace Väderstation
                             break;
                         }
 
-
                     case "7":
                         {
                             Console.WriteLine("\nTack för att du använde sorteringsappen!");
                             System.Environment.Exit(0);
                             break;
                         }
+
                     default:
                         {
                             Console.WriteLine("\nFelaktigt val.");
@@ -179,13 +190,13 @@ namespace Väderstation
 
             Console.WriteLine("\nTack för att du använde sorteringsappen!");
 
-            // Jag har kommenterat ut mina Console.Writeline som hjälpte mig att få kläm på vad som hände varje runda. Det är
+            // Jag har kommenterat ut låga Console.Writeline som hjälpte mig att få kläm på vad som hände varje runda. Det är
             // komplicerat räkna ut i huvudet eller ens med papper och penna teoretiskt innan man konkret testar.
             // Fuktionen går igenom arrayen städer och flyttar objekt med lägre tempratur till en tidigare position.
             // Det borde gå att göra ett enklare sätt där man använder objektet utan att anropa dess attrubut men jag
             // lyckades inte med någon bättre lösning. Det blev en del kodrepitition som aldrig är önskvärd.
 
-            static void bubblesort(Stad[] städer, int n)
+            static void BubbleSort(Stad[] städer, int n)
             {
 
                 for (int i = 0; i < n - 1; i++)
@@ -221,15 +232,15 @@ namespace Väderstation
 
             // Den här metoden sorterar listan innan binär sökning anropas.
 
-            static void bubblesortutanutskrift(Stad[] städer, int n)
+            static void BubbleSortutanutskrift(Stad[] städer, int n)
             {
 
                 for (int i = 0; i < n - 1; i++)
                 {
-                   
+
                     for (int j = 0; j < n - 1 - i; j++)
                     {
-                        
+
                         if (städer[j + 1].temp < städer[j].temp)
                         {
                             int temporärTemp = städer[j + 1].temp;
@@ -243,7 +254,7 @@ namespace Väderstation
                 }
             }
 
-            static int linsok(Stad[] städer, int n, int söktemp)
+            static int LinjärSökning(Stad[] städer, int n, int söktemp)
             {
 
                 // Om två städer har samma tempratur kommer den returnera den första stadens index. Det är en brist men i uppgiften
@@ -300,7 +311,7 @@ namespace Väderstation
             void lägstTemperatur(Stad[] städer)
 
             {
-                bubblesortutanutskrift(städer, n);
+                BubbleSortutanutskrift(städer, n);
 
                 Console.WriteLine("Staden med lägst tempratur är " + städer[0].namn + " med " + städer[0].temp + " grader.");
             }
@@ -308,38 +319,41 @@ namespace Väderstation
             void högstTemperatur(Stad[] städer)
 
             {
-                bubblesortutanutskrift(städer, n);
+                BubbleSortutanutskrift(städer, n);
 
                 Console.WriteLine("Staden med högst tempratur är " + städer[3].namn + " med " + städer[3].temp + " grader.");
             }
 
-            static int BinärSökning(Stad[] städer, int n, int söktemp)
+            static int BinärSökning(Stad[] städer, int söktemp, int låg, int hög)
             {
-                int låg = 0;
-                int hög = n - 1;
 
-                while (låg <= hög)
+                // Om det lägsta indexpositionen "låg" är större än den högsta indexpositionen "hög" så finns inte det sökta
+                // värdet. Eftersom metoden anropar sig själv om och om igen kommer denna if-sats bli sann om det sökta värdet ej hittats.
+
+                if (låg > hög)
+                {
+                    return -1;
+                }
+                else
                 {
                     int mitt = (låg + hög) / 2;
-
-                    if (städer[mitt].temp == söktemp)
+                    if (söktemp == städer[mitt].temp)
                     {
                         return mitt;
                     }
-                    else if (städer[mitt].temp < söktemp)
+                    else if (söktemp < städer[mitt].temp)
                     {
-                        låg = mitt + 1;
+                        // Om det visar sig att den sökta temperaturen ligger under mittvärdet så 
+                        // anropas funktionen igen fast med n (längden på arrayen) reducerad med -1.
+                        // På så sätt kan anropas metoden igen men nu med nytt högsta värde.
+                        return BinärSökning(städer, söktemp, låg, mitt - 1);
                     }
                     else
                     {
-                        hög = mitt - 1;
+                        return BinärSökning(städer, söktemp, mitt + 1, hög);
                     }
                 }
-                return -1;
             }
-
-
         }
-
     }
 }
