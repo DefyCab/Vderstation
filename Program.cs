@@ -100,6 +100,7 @@ namespace Väderstation
                 Console.WriteLine("(5) Visa den stad med högst tempratur.");
                 Console.WriteLine("(6) Gör en binär sökning efter en specifik tempratur.");
                 Console.WriteLine("(7) Avsluta programmet");
+                Console.WriteLine("Ditt val: ");
 
                 string menyVal = Console.ReadLine();
 
@@ -140,20 +141,21 @@ namespace Väderstation
                         }
                     case "4":
                         {
-                            lägstTemperatur(städer);
+                            LägstaTemperatur(städer);
                             HuvudMeny();
                             break;
                         }
                     case "5":
                         {
-                            högstTemperatur(städer);
+                            HögstaTemperatur(städer);
                             HuvudMeny();
                             break;
                         }
 
                     case "6":
                         {
-                            BubbleSortutanutskrift(städer, n);
+                            // Jag ser till att sortera listan innan annars fungerar inte binär sökning.
+                            BubbleSorteringUtanUtskrift(städer, n);
                             Console.WriteLine("\nSkriv in den tempratur du vill söka efter: ");
                             söktemp = Convert.ToInt32(Console.ReadLine());
                             int hög = n - 1;
@@ -232,7 +234,7 @@ namespace Väderstation
 
             // Den här metoden sorterar listan innan binär sökning anropas.
 
-            static void BubbleSortutanutskrift(Stad[] städer, int n)
+            static void BubbleSorteringUtanUtskrift(Stad[] städer, int n)
             {
 
                 for (int i = 0; i < n - 1; i++)
@@ -308,20 +310,20 @@ namespace Väderstation
                 return temperatur;
             }
 
-            void lägstTemperatur(Stad[] städer)
+            void LägstaTemperatur(Stad[] städer)
 
             {
-                BubbleSortutanutskrift(städer, n);
+                BubbleSorteringUtanUtskrift(städer, n);
 
-                Console.WriteLine("Staden med lägst tempratur är " + städer[0].namn + " med " + städer[0].temp + " grader.");
+                Console.WriteLine("\nStaden med lägst tempratur är " + städer[0].namn + " med " + städer[0].temp + " grader.");
             }
 
-            void högstTemperatur(Stad[] städer)
+            void HögstaTemperatur(Stad[] städer)
 
             {
-                BubbleSortutanutskrift(städer, n);
+                BubbleSorteringUtanUtskrift(städer, n);
 
-                Console.WriteLine("Staden med högst tempratur är " + städer[3].namn + " med " + städer[3].temp + " grader.");
+                Console.WriteLine("\nStaden med högst tempratur är " + städer[3].namn + " med " + städer[3].temp + " grader.");
             }
 
             static int BinärSökning(Stad[] städer, int söktemp, int låg, int hög)
